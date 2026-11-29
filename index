@@ -1,7 +1,3 @@
-.DS_Store
-Thumbs.db
-node_modules/
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -13,9 +9,16 @@ node_modules/
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkrough" x="-8%" y="-12%" width="116%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/><feGaussianBlur stdDeviation=".55"/></filter></defs></svg>
 
 <!-- ============ INTRO ============ -->
-<div id="intro" aria-label="인트로">
+<div id="intro" class="gating" aria-label="인트로">
+  <div class="gate" id="introGate">
+    <div class="gt">玄輪</div>
+    <p>이 기록소는 음악과 함께 열립니다.<br>소리를 켜고 입장하시겠습니까?</p>
+    <button class="enter" id="gateOn">入 · 소리와 함께</button>
+    <button class="quiet" id="gateOff">소리 없이 입장</button>
+  </div>
   <div class="stars" aria-hidden="true"></div>
   <div class="lines" id="introLines"></div>
   <div class="title" id="introTitle">
@@ -30,6 +33,7 @@ node_modules/
 <div class="dancheong"></div>
 <header class="top">
   <div class="top-in">
+    <button class="back" id="back" aria-label="뒤로가기" hidden><span aria-hidden="true">◀</span>뒤로</button>
     <a class="logo" href="#home" aria-label="홈">
       <span class="hj">玄輪</span>
       <span class="lt"><b>현륜 아카이브</b>設定 記錄所</span>
@@ -42,46 +46,23 @@ node_modules/
   </div>
 </header>
 
+<audio id="bgm" src="audio/bgm.mp3" loop preload="auto"></audio>
 <main id="app"></main>
+<canvas id="wash" aria-hidden="true"></canvas>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="이미지 확대"><button class="x" id="lbX" aria-label="닫기">✕</button><button class="pv" id="lbP" aria-label="이전">◀</button><button class="nx" id="lbN" aria-label="다음">▶</button><img id="lbImg" alt=""><div class="lbcap" id="lbCap"></div></div>
 
+<button id="musicBtn" class="music" aria-label="배경음악 켜기/끄기" aria-pressed="false"><span class="ic">音</span><span class="tx">OFF</span></button>
+
 <footer>
   <div class="in">
-    <div><span class="hj">玄輪</span>設定 記錄所 — 제작 중인 자료이며, 일부 기록은 봉인(미작성) 상태입니다.</div>
+    <div><span class="hj">玄輪</span>設定 記錄所 — 제작 중인 자료이며, 일부 기록은 봉인(미작성) 상태입니다. · BGM 「玄輪」</div>
     <button id="replay">인트로 다시 보기</button>
   </div>
 </footer>
 
+<script src="js/data.js"></script>
+<script src="js/ost.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
-
-# 玄輪 · 현륜 설정 아카이브
-
-게임 「현륜」의 세계관·지역·종족·인물·스토리 설정을 모아 둔 정적 웹사이트입니다. 빌드 도구 없이 `index.html`만 열면 동작합니다.
-
-## 구조
-```
-index.html        # 페이지 뼈대
-css/style.css     # 스타일 (서울한강체 @font-face 포함)
-js/app.js         # 데이터(E, STORY, GLOSS_BASE, ART, REFS) + 라우터 + 인트로
-fonts/            # 서울한강체 L/M/B/EB — 한자 범위(unicode-range)에만 적용
-img/              # 원본 콘셉트 아트
-img/cut/          # 당주 시트에서 잘라낸 포즈 컷 (multiply 합성용)
-```
-
-## 수정 가이드
-- 설정 항목 추가·수정: `js/app.js`의 `const E=[...]`
-- 스토리: `const STORY`
-- 용어집: `GLOSS_BASE` (지명·인물·존재·엔딩은 `E`에서 자동 수집)
-- 콘셉트 아트 갤러리: `const ART`
-- 레퍼런스: `const REFS` 에 `{cat:'건축 · 공간', src:'img/ref/xxx.jpg', title:'제목', from:'출처'}` 추가
-- 결계 이미지: `id:'w-barrier'` 항목에서 `img:null` → 이미지 이름으로 교체
-
-## 배포 (GitHub Pages)
-저장소 Settings → Pages → Branch: `main` / `(root)` 선택.
-
-## 참고
-- 한글 본문 폰트(Noto Serif KR, Song Myung, East Sea Dokdo)는 Google Fonts에서 불러옵니다.
-- 서울한강체 라이선스는 폰트 배포처의 이용 조건을 확인하세요.
